@@ -1,8 +1,3 @@
-# Kaeya-Programming-Language
-
-
-Worked for 1m 38s
-
 ### KAEYA SUPREME
 
 Ultimate Industrial Edition · Definitive Language Specification · Native Systems Engineering
