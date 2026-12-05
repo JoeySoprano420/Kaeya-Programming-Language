@@ -1,0 +1,2 @@
+f27b05e5df1e6068eacb9a5ff79272eac227244cac5889b30a2ff7f61f6fceaf  Kaeya-0.5.0-source.zip
+effed21e3ef52a9909f2d56fe47881e5fd58247fa96e63d379148c3c65ca6d31  Kaeya-0.5.0-linux-x86_64.zip
