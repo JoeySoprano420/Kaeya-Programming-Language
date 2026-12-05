@@ -1,0 +1,4 @@
+# Short-circuit boolean expressions generate typed SSA phi nodes
+let flag = true
+print(flag and (5 < 6))
+print(false or (7 > 4))

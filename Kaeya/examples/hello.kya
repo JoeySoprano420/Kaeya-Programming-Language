@@ -1,0 +1,7 @@
+# Kaeya hello — indentation is the only statement delimiter
+fn square(x: int) -> int:
+    return x * x
+
+let name = "Kaeya"
+print(name)
+print(square(12))

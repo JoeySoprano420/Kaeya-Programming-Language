@@ -1,0 +1,15 @@
+fn descending(limit: int):
+    let total = 0
+    for i in range(limit, 0, -1):
+        if i == 3:
+            continue
+        if i == 1:
+            break
+        total = total + i
+    return total
+
+let n = 5
+while n > 0:
+    n = n - 1
+print(descending(5))
+print(n)

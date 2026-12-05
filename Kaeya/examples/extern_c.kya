@@ -1,0 +1,3 @@
+# C ABI: puts takes char* and returns C int.
+extern fn puts(text: str) -> i32
+puts("Hello from a C ABI function")

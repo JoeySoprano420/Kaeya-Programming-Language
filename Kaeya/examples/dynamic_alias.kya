@@ -1,0 +1,11 @@
+# Dynamic rebinding forces a tagged representation.
+let value = 41
+alias view = value
+view = view + 1
+print(value)
+value = "now a string"
+print(view)
+
+## This entire block is a comment.
+   print("not executed")
+##

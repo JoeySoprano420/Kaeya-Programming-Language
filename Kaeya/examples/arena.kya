@@ -1,0 +1,11 @@
+## Chunked bump arena: all bytes freed at reset/drop ##
+let arena: ptr = arena_new(128)
+let left: ptr = arena_alloc(arena, 8)
+let right: ptr = arena_alloc(arena, 8)
+store_i64(left, 200)
+store_i64(right, 86)
+print(load_i64(left) + load_i64(right))
+print(arena_used(arena))
+arena_reset(arena)
+print(arena_used(arena))
+arena_drop(arena)

@@ -1,0 +1,20 @@
+# Explicit allocation and pointer-based 64-bit load/store.
+routine demo() -> int:
+    let region: ptr = alloc(16)
+    store_i64(region, 31337)
+    store_i64(offset(region, 8), 19)
+    let result = load_i64(region) + load_i64(offset(region, 8))
+    free(region)
+    return result
+print(demo())
+
+counter loops = 0
+for i in range(5):
+    loops = loops + 1
+print(loops)
+
+let a = 2
+let b = 9
+swap(a, b)
+print(a)
+print(b)

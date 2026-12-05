@@ -1,0 +1,6 @@
+# Generic function plus native i64 and f64 call-site variants
+fn blend(x):
+    return x * 3 + 5
+let a: int = 7
+print(blend(a))
+print(blend(2.5))

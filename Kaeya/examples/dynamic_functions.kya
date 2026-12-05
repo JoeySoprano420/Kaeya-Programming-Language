@@ -1,0 +1,5 @@
+fn plus_one(x):
+    return x + 1
+
+print(plus_one(12))
+print(plus_one(5.5))

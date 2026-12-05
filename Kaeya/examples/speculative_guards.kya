@@ -1,0 +1,18 @@
+# Runtime speculative guards: exact int and float tags take native variants.
+# Any other tag falls back to the generic tagged-value implementation.
+fn add_one(x):
+    return x + 1
+
+fn transit(value):
+    return add_one(value)
+
+let value = 5
+value = 5.0
+value = 5
+print(transit(value))
+value = 2.5
+print(transit(value))
+value = true
+print(transit(value))
+print(guard_hits())
+print(guard_misses())

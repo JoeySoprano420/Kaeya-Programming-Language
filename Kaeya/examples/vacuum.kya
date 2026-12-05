@@ -1,0 +1,8 @@
+# Vacuum reclaims unreachable concatenations while preserving rooted strings.
+let text = "hello" + " world"
+let abandoned = "unreachable" + " heap"
+print(text)
+abandoned = "reassigned"
+let reclaimed = vacuum()
+print(reclaimed)
+print(text)

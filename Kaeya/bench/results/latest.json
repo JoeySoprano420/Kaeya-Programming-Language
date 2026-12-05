@@ -1,0 +1,158 @@
+{
+  "schema": "kaeya-benchmark-v1",
+  "created_utc": "2026-12-05T14:28:06.245622+00:00",
+  "host": {
+    "system": "Linux",
+    "release": "6.18.64",
+    "machine": "x86_64",
+    "processor": "",
+    "python": "3.13.5",
+    "cpu_count": 5,
+    "hostname": "bbe06cd01aff"
+  },
+  "toolchain": {
+    "clang_version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "kaeya_compiler_sha256": "e278cb7bf6fa1d4ac0967783fe76b1890b026d5bed8baea42fad370e3b2bb07b"
+  },
+  "parameters": {
+    "iterations": 3000000,
+    "warmups": 2,
+    "repeats": 9,
+    "seed": 926,
+    "opt": "3",
+    "cpu_native": false
+  },
+  "expected_stdout": "397221422",
+  "timing": "wall-clock subprocess elapsed ms; includes startup, not isolated CPU cycles",
+  "results": {
+    "c_baseline": {
+      "samples_ms": [
+        17.90872,
+        17.31588,
+        17.50114,
+        19.87061,
+        16.85888,
+        17.92141,
+        17.4128,
+        15.96815,
+        15.49239
+      ],
+      "median_ms": 17.4128,
+      "min_ms": 15.49239,
+      "mean_ms": 17.36111,
+      "stdev_ms": 1.25601,
+      "p95_ms": 19.87061,
+      "speedup_vs_c": 1.0,
+      "build": [
+        "clang",
+        "-O3",
+        "/tmp/kaeya-bench-9t1izppf/baseline.c",
+        "-o",
+        "/tmp/kaeya-bench-9t1izppf/baseline"
+      ],
+      "expected_stdout": "397221422",
+      "sha256_source": "c86363de85b2cf742b2d82a767fff0a62f24c967a5ef775922b7f977c1449639",
+      "sha256_executable": "2b6e18955d54abd8e6c214873e891057f9b580c468d360d3c3eadf7002400bbc"
+    },
+    "kaeya_typed": {
+      "samples_ms": [
+        26.1384,
+        17.83961,
+        19.34185,
+        19.59558,
+        18.3606,
+        19.47659,
+        18.07377,
+        22.60793,
+        21.60169
+      ],
+      "median_ms": 19.47659,
+      "min_ms": 17.83961,
+      "mean_ms": 20.33734,
+      "stdev_ms": 2.69162,
+      "p95_ms": 26.1384,
+      "speedup_vs_c": 0.89404,
+      "build": [
+        "/mnt/data/Kaeya/build/kaeya",
+        "build",
+        "/tmp/kaeya-bench-9t1izppf/kaeya_typed.kya",
+        "-o",
+        "/tmp/kaeya-bench-9t1izppf/kaeya_typed",
+        "--clang",
+        "clang",
+        "--opt",
+        "3"
+      ],
+      "expected_stdout": "397221422",
+      "sha256_source": "7ee0043f0c5f2dd7e36c923e1b2ea646f3e6ff8abe4b61cdfff1392845ac188c",
+      "sha256_executable": "473790f83e9aa95d24a30d90eac8ed59d0f6662fb22f36ebb8643873931d535e"
+    },
+    "kaeya_specialized": {
+      "samples_ms": [
+        17.80173,
+        18.6132,
+        18.44729,
+        19.05635,
+        19.11992,
+        17.80199,
+        22.28971,
+        17.71121,
+        20.52643
+      ],
+      "median_ms": 18.6132,
+      "min_ms": 17.71121,
+      "mean_ms": 19.04087,
+      "stdev_ms": 1.5059,
+      "p95_ms": 22.28971,
+      "speedup_vs_c": 0.93551,
+      "build": [
+        "/mnt/data/Kaeya/build/kaeya",
+        "build",
+        "/tmp/kaeya-bench-9t1izppf/kaeya_specialized.kya",
+        "-o",
+        "/tmp/kaeya-bench-9t1izppf/kaeya_specialized",
+        "--clang",
+        "clang",
+        "--opt",
+        "3"
+      ],
+      "expected_stdout": "397221422",
+      "sha256_source": "047b1a49902456cb8df0760d9517b0d7bc3405d188cf96a50296eb010c6aa6a9",
+      "sha256_executable": "810ea16ffc92633b4354bd95f7cbb1da633fc2059b0222a659540205fd182452"
+    },
+    "kaeya_generic": {
+      "samples_ms": [
+        136.02517,
+        161.28056,
+        145.71017,
+        136.12243,
+        149.9483,
+        133.5945,
+        142.838,
+        138.14916,
+        144.37074
+      ],
+      "median_ms": 142.838,
+      "min_ms": 133.5945,
+      "mean_ms": 143.11545,
+      "stdev_ms": 8.65687,
+      "p95_ms": 161.28056,
+      "speedup_vs_c": 0.12191,
+      "build": [
+        "/mnt/data/Kaeya/build/kaeya",
+        "build",
+        "/tmp/kaeya-bench-9t1izppf/kaeya_generic.kya",
+        "-o",
+        "/tmp/kaeya-bench-9t1izppf/kaeya_generic",
+        "--clang",
+        "clang",
+        "--opt",
+        "3",
+        "--no-specialize"
+      ],
+      "expected_stdout": "397221422",
+      "sha256_source": "047b1a49902456cb8df0760d9517b0d7bc3405d188cf96a50296eb010c6aa6a9",
+      "sha256_executable": "0a9358a405c6e664894654c752ad5f1eedfd54c33b2a9da0b82d7bd5c163d028"
+    }
+  }
+}

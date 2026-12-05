@@ -1,0 +1,37 @@
+Kaeya 0.5.0 Windows/macOS target engineering verification — December 5, 2026
+Host used for these results: Linux x86-64; Clang 17; compiler compiled with -std=c++26.
+
+SUCCESSFULLY TESTED ON LINUX HOST:
+  35/35 Python integration tests passed across four separate batches (9, 9, 9, 8).
+  13 host target-policy / subprocess checks passed via tests/platform_unit.cpp.
+  CMake Release built Kaeya and kaeya_platform_unit with clang++ C++26 mode.
+  CMake installed compiler found its shared runtime and built an executable from a path with spaces.
+  Native Linux executable compile/link/run: passed.
+  Source-free .khex verify/assemble/run round trip: passed.
+  Native Linux runtime object compile and object header: passed.
+  Native Linux C ABI, dynamic guarded specializations, arenas and output: passed.
+  Compilation and subprocess execution through paths with spaces: passed.
+  Explicit native Linux target-preset linking: passed.
+  Cross-target native objects (NOT executables):
+    Windows x64 COFF header machine 0x8664: passed.
+    Windows ARM64 COFF header machine 0xAA64: passed.
+    macOS Intel 64-bit Mach-O header 0xFEEDFACF: passed.
+    macOS Apple Silicon 64-bit Mach-O header 0xFEEDFACF: passed.
+  Linux benchmark-harness correctness smoke: all four variants matched C.
+
+IMPLEMENTED BUT NOT EXECUTED ON NATIVE WINDOWS OR MAC:
+  Windows host native CMake/Powershell compiler build, Windows CRT linking,
+  Windows CreateProcessW subprocess launcher and native PE32+ .exe execution.
+  macOS Intel/Apple Silicon native host compiler, Mach-O executable linking,
+  POSIX subprocess launcher, universal2 lipo packaging.
+  4 jobs supplied in .github/workflows/native-targets.yml, no CI execution recorded.
+
+REQUIREMENTS:
+  Native Windows linking requires MSVC Windows SDK/CRT or compatible MinGW CRT.
+  Native macOS linking requires Xcode Command Line Tools/macOS SDK.
+  Cross-OS linking requires compatible target SDK, linker, startup libraries and CRT.
+  Cross-target object generation is not evidence of successful target-native execution.
+
+NOT CLAIMED: prebuilt Windows .exe or Mac binary distributions from Linux,
+  fully verified cross-platform executable parity, automatic platform SDK fetching,
+  a first-party machine code backend, or independently measured cross-OS performance.
