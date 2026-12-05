@@ -1,0 +1,68 @@
+name: Kaeya native OS parity
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  native:
+    name: ${{ matrix.name }} native compile, link and execute
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x64, os: ubuntu-24.04 }
+          - { name: windows-x64, os: windows-2022 }
+          - { name: macos-arm64, os: macos-15 }
+          - { name: macos-x64, os: macos-15-intel }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load Windows SDK and MSVC linker environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Install reproducible CMake/Ninja versions
+        run: python -m pip install cmake==3.31.6 ninja==1.12.1
+      - name: Configure native Clang compiler
+        run: cmake -S . -B build/ci -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release
+      - name: Build compiler and platform unit tests
+        run: cmake --build build/ci --target kaeya kaeya_platform_unit --parallel 2
+      - name: Stage compiler for integration suite
+        shell: python
+        run: |
+          import shutil, sys
+          from pathlib import Path
+          root=Path('build')
+          source=root/'ci'/('kaeya.exe' if sys.platform=='win32' else 'kaeya')
+          target=root/source.name
+          shutil.copyfile(source,target)
+          target.chmod(target.stat().st_mode|0o111)
+      - name: Platform policy and subprocess checks
+        run: ctest --test-dir build/ci -R kaeya_platform_unit --output-on-failure
+      - name: Native ABI, runtime, source-free .khex and regression suite
+        run: python tests/test_compiler.py
+      - name: Native platform smoke and binary header checks
+        run: python tests/platform_smoke.py
+      - name: Link and execute universal2 Mach-O program
+        if: runner.os == 'macOS'
+        run: |
+          ./tools/macos-universal.sh examples/hello.kya build/universal-hello
+          lipo -info build/universal-hello
+          ./build/universal-hello
+      - name: Portable reproducible benchmark smoke
+        run: python bench/run_benchmarks.py --iterations 5000 --repeats 3 --warmups 0 --output build/bench-smoke
+      - name: Create native host compiler distribution
+        run: python tools/package_native.py --output dist --version 0.5.0
+      - name: Upload native compiler and cross-platform engineering evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaeya-${{ matrix.name }}-evidence
+          path: |
+            dist/*.zip
+            build/bench-smoke/latest.json
+            build/bench-smoke/latest.csv
+          if-no-files-found: ignore
